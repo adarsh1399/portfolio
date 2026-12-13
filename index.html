@@ -110,6 +110,20 @@ section h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0 36px}
 .mail{font-family:"JetBrains Mono";margin-top:18px;color:var(--muted);font-size:.9rem}
 footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
 
+
+.pd{display:grid;gap:10px;margin-top:4px;flex:1}
+.pd div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:.92rem}
+.pd span{font-family:"JetBrains Mono";font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding-top:3px}
+.pd p{color:var(--muted);font-size:.92rem;flex:none}
+@media(max-width:480px){.pd div{grid-template-columns:1fr;gap:2px}}
+.note{color:var(--muted);font-size:.9rem;margin:-20px 0 24px;padding:10px 14px;border-left:3px solid var(--accent2);background:var(--card);border-radius:0 8px 8px 0}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto}
+.diagram svg{width:100%;min-width:620px;height:auto;display:block}
+.points{list-style:none;display:grid;gap:8px;margin-top:24px;color:var(--muted)}
+.points b{color:var(--text)}
+#totop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{border-color:var(--accent)}
 .reveal{opacity:0;transform:translateY(18px);transition:.6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -124,6 +138,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
       <a href="#about" class="hide">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#architecture" class="hide">Architecture</a>
       <a href="#skills" class="hide">Skills</a>
       <a href="#contact">Contact</a>
       <button class="theme" id="theme" aria-label="Toggle theme">☾</button>
@@ -135,12 +150,13 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
   <div class="wrap">
     <span class="tag"><i class="dot"></i> Open to Java backend opportunities</span>
     <h1>Hi, I'm <em>Adarsh Shridhar</em></h1>
-    <p class="role">Java Backend Developer · Spring Boot · AWS · Microservices</p>
-    <p class="lead">I build scalable, high-performance backend systems for healthcare and fintech — from architecture proposals and requirements through to production deployment.</p>
+    <p class="role">I build scalable backend systems using Java, Spring Boot &amp; Microservices.</p>
+    <p class="lead">6 years of experience building backend applications across healthcare and fintech, with expertise in distributed systems, event-driven architecture and AWS.</p>
     <div class="cta">
-      <a class="btn primary" href="#projects">View projects</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn" href="Adarsh_Shridhar_Resume.pdf" download="Adarsh_Shridhar_Resume.pdf">⬇ Download Resume</a>
       <a class="btn" href="https://www.linkedin.com/in/adarsh-shridhar-846954177" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <!-- Add your GitHub: <a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub ↗</a> -->
     </div>
     <div class="stats">
       <div class="stat"><b>6</b><span>Years of experience</span></div>
@@ -182,11 +198,9 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
         <ul>
           <li>Built from scratch a <b>Java 25 / Spring Boot</b> microservices repository for a legacy modernization program, migrating business modules into independently deployable services.</li>
           <li>Designed a centralized <b>authorization service (JWT + OAuth 2.0)</b> adopted by all modules to enforce secure, consistent access to backend resources.</li>
-          <li>Designed and developed a broad set of <b>REST APIs</b> supporting enterprise financial and payroll-processing workflows.</li>
           <li>Built <b>Spring Batch</b> jobs scheduled via AutoSys that process monthly client files of <b>2–3 million+ records</b> feeding downstream payroll.</li>
-          <li>Refactored SQL-heavy business logic from the database layer into Java services across <b>~10 core modules</b>, improving maintainability.</li>
-          <li>Used <b>Datadog</b> to monitor API errors and response accuracy in dev and UAT, catching issues before production.</li>
-          <li>Collaborated with architects and DevOps on design, deployment, code quality and production issue resolution.</li>
+          <li>Moved SQL-heavy business logic from the database layer into Java services across <b>~10 core modules</b>, improving maintainability.</li>
+          <li>Monitored API errors and response accuracy with <b>Datadog</b> in dev and UAT, catching issues before production releases.</li>
         </ul>
       </div>
       <div class="job reveal">
@@ -195,15 +209,10 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
         <div class="when">December 2020 — June 2024</div>
         <ul>
           <li>Architected microservices and Spring Batch jobs in <b>Java 8 / Spring Boot</b> handling <b>70,000+ daily requests</b> with high throughput and fault tolerance.</li>
-          <li>Designed multithreaded Spring Batch jobs processing <b>100,000+ records every 30 minutes</b>, replacing legacy stored procedures.</li>
-          <li>Built backend APIs powering Android/iOS healthcare apps for real-time doctor consultations and video appointments.</li>
-          <li>Implemented <b>API Gateway (Zuul)</b> and <b>service registry (Eureka)</b> for resilient inter-service communication.</li>
-          <li>Authored <b>Splunk</b> automation scripts in Java to proactively detect daily log anomalies.</li>
-          <li>Led <b>Okta SSO migration from LDAP</b>, strengthening authentication security and meeting compliance requirements.</li>
-          <li>Enforced credential masking and eliminated <b>XSS and SQL Injection</b> vulnerabilities.</li>
-          <li>Integrated <b>Apache Kafka</b> for event-driven streaming and reliable asynchronous service communication.</li>
-          <li>Maintained <b>85%+ unit test coverage</b> with JUnit 5 and Mockito; enforced quality via SonarQube and Checkmarx.</li>
-          <li>Deployed on <b>AWS (EC2, S3), Docker, Kubernetes</b> and Jenkins CI/CD pipelines.</li>
+          <li>Designed <b>multithreaded Spring Batch</b> jobs processing <b>100,000+ records every 30 minutes</b>, replacing legacy stored procedures.</li>
+          <li>Built backend APIs for Android/iOS healthcare apps (real-time doctor consultations, video appointments), with <b>Zuul</b> API Gateway and <b>Eureka</b> service registry.</li>
+          <li>Integrated <b>Apache Kafka</b> for event-driven streaming; led <b>Okta SSO migration from LDAP</b>; eliminated XSS and SQL Injection vulnerabilities.</li>
+          <li>Maintained <b>85%+ unit test coverage</b> (JUnit 5, Mockito, SonarQube, Checkmarx) and deployed via <b>AWS, Docker, Kubernetes</b> and Jenkins CI/CD.</li>
         </ul>
       </div>
     </div>
@@ -217,56 +226,94 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
     <div class="grid">
       <article class="card feat reveal">
         <h3>MoneyOut</h3>
-        <div class="r">Senior Developer — led design & architecture proposals</div>
-        <p>Proposed and designed a Spring Batch pipeline (accepted by the architect) to ingest daily files from AWS S3, validate 20,000+ records, and route them to 7 downstream clients by line of business — automated daily distribution with zero manual intervention. Led architecture discussions with the client on data flow, batch scheduling and integration touchpoints, remediated security vulnerabilities found via SonarQube, and drove migration of legacy endpoints to Spring Boot microservices.</p>
-        <div class="chips"><span class="chip">Spring Batch</span><span class="chip">AWS S3</span><span class="chip">Microservices</span><span class="chip">SonarQube</span></div>
+        <div class="r">Senior Developer — led design &amp; architecture proposals</div>
+        <div class="pd"><div><span>Problem</span><p>Daily files had to be validated and distributed to multiple downstream clients by line of business, without manual effort.</p></div><div><span>Architecture</span><p>Spring Batch pipeline (accepted by the architect) ingesting daily files from AWS S3, validating records and routing them by line of business.</p></div><div><span>Contribution</span><p>Proposed and designed the pipeline; led client architecture discussions on data flow, batch scheduling and integration touchpoints; remediated vulnerabilities found via SonarQube; drove migration of legacy endpoints to Spring Boot microservices.</p></div><div><span>Outcome</span><p>20,000+ records validated and routed to 7 downstream clients daily with zero manual intervention.</p></div></div>
+        <div class="chips"><span class="chip">Spring Batch</span><span class="chip">AWS S3</span><span class="chip">Spring Boot</span><span class="chip">SonarQube</span></div>
       </article>
       <article class="card reveal">
         <h3>PlanHub</h3>
         <div class="r">Legacy migration to microservices + React</div>
-        <p>Modernized a customer management platform from a monolith to Spring Boot microservices and a React frontend, improving scalability, maintainability and user experience.</p>
-        <div class="chips"><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">Migration</span></div>
+        <div class="pd"><div><span>Problem</span><p>A monolithic customer management platform limited scalability and maintainability.</p></div><div><span>Architecture</span><p>Monolith split into Spring Boot microservices with a React frontend.</p></div><div><span>Contribution</span><p>Migrated the legacy Java codebase to services and a modern frontend.</p></div><div><span>Outcome</span><p>Improved scalability, maintainability and user experience.</p></div></div>
+        <div class="chips"><span class="chip">Spring Boot</span><span class="chip">Microservices</span><span class="chip">React</span></div>
       </article>
       <article class="card reveal">
         <h3>CWB API</h3>
         <div class="r">Backend APIs for real-time healthcare</div>
-        <p>Built middleware microservices enabling doctor consultations and video appointments through Android/iOS apps, with smooth third-party integrations and strong API performance.</p>
-        <div class="chips"><span class="chip">REST</span><span class="chip">Microservices</span><span class="chip">Mobile backend</span></div>
+        <div class="pd"><div><span>Problem</span><p>Mobile apps needed real-time access to doctor consultations and video appointments.</p></div><div><span>Architecture</span><p>Middleware microservices behind Zuul API Gateway with Eureka service discovery.</p></div><div><span>Contribution</span><p>Developed the backend APIs and third-party integrations used by Android/iOS apps.</p></div><div><span>Outcome</span><p>Smooth integrations and reliable API performance for live healthcare services.</p></div></div>
+        <div class="chips"><span class="chip">Spring Boot</span><span class="chip">REST</span><span class="chip">Zuul</span><span class="chip">Eureka</span></div>
       </article>
       <article class="card reveal">
         <h3>Optimization Batch</h3>
         <div class="r">Spring Batch replacing stored procedures</div>
-        <p>High-performance batch job processing 100k+ records every 30 minutes, replacing complex stored procedures with scalable multithreaded Java for downstream applications.</p>
+        <div class="pd"><div><span>Problem</span><p>Complex stored procedures were slow and hard to scale for downstream applications.</p></div><div><span>Architecture</span><p>Multithreaded Spring Batch job running on a 30-minute cycle.</p></div><div><span>Contribution</span><p>Designed and implemented the batch job end to end, replacing the legacy procedures.</p></div><div><span>Outcome</span><p>100k+ records processed every 30 minutes with a scalable Java solution.</p></div></div>
         <div class="chips"><span class="chip">Spring Batch</span><span class="chip">Multithreading</span><span class="chip">Java</span></div>
       </article>
       <article class="card reveal">
         <h3>ISJ Portal</h3>
-        <div class="r">Full-stack — customer & admin modules</div>
-        <p>Enhanced a customer-facing insurance portal with dynamic JavaScript features and Spring MVC / Spring Boot backend flows for policy customization and admin plan management.</p>
+        <div class="r">Full-stack — customer &amp; admin modules</div>
+        <div class="pd"><div><span>Problem</span><p>An insurance portal needed policy customization and admin plan management.</p></div><div><span>Architecture</span><p>Spring MVC / Spring Boot backend flows with a JavaScript frontend.</p></div><div><span>Contribution</span><p>Built dynamic frontend features and backend flows for both customer and admin modules.</p></div><div><span>Outcome</span><p>Enhanced customer-facing experience and simpler plan administration.</p></div></div>
         <div class="chips"><span class="chip">Spring MVC</span><span class="chip">Spring Boot</span><span class="chip">JavaScript</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="skills">
+<section id="architecture">
+  <div class="wrap">
+    <div class="eyebrow">// architecture</div>
+    <h2>How I design backend systems</h2>
+    <p class="note">Personal reference architecture — a generic example of the patterns I work with, not the architecture of any employer or client.</p>
+    <div class="diagram reveal">
+<svg viewBox="0 0 900 430" role="img" aria-label="Reference architecture: clients, API gateway, Spring Boot microservices, Kafka, Redis, MySQL on AWS">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="var(--muted)"/></marker></defs>
+ <g font-family="Inter,sans-serif" font-size="14" text-anchor="middle" fill="var(--text)">
+  <rect x="10" y="10" width="880" height="410" rx="16" fill="none" stroke="var(--line)" stroke-dasharray="6 6"/>
+  <text x="30" y="34" text-anchor="start" fill="var(--muted)" font-size="12">AWS (VPC · EKS / EC2)</text>
+  <rect x="30" y="180" width="110" height="60" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="85" y="215">Web / Mobile</text>
+  <rect x="190" y="180" width="130" height="60" rx="12" fill="var(--card)" stroke="var(--accent)"/><text x="255" y="207">API Gateway</text><text x="255" y="225" font-size="11" fill="var(--muted)">auth · JWT · routing</text>
+  <rect x="380" y="60" width="150" height="56" rx="12" fill="var(--card)" stroke="var(--accent2)"/><text x="455" y="93">Order Service</text>
+  <rect x="380" y="182" width="150" height="56" rx="12" fill="var(--card)" stroke="var(--accent2)"/><text x="455" y="215">Payment Service</text>
+  <rect x="380" y="304" width="150" height="56" rx="12" fill="var(--card)" stroke="var(--accent2)"/><text x="455" y="337">Notification Service</text>
+  <rect x="590" y="170" width="110" height="80" rx="12" fill="var(--card)" stroke="var(--accent)"/><text x="645" y="205">Apache</text><text x="645" y="225">Kafka</text>
+  <rect x="750" y="50" width="110" height="60" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="805" y="85">Redis cache</text>
+  <rect x="750" y="190" width="110" height="60" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="805" y="225">MySQL</text>
+  <rect x="750" y="320" width="110" height="60" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="805" y="355">S3</text>
+ </g>
+ <g stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+  <path d="M140 210 H188"/><path d="M320 200 C350 200 350 90 378 90"/><path d="M320 210 H378"/><path d="M320 220 C350 220 350 330 378 330"/>
+  <path d="M530 90 C570 90 570 190 588 195"/><path d="M530 210 H588"/><path d="M588 225 C570 260 570 330 532 332"/>
+  <path d="M530 80 H748"/><path d="M530 225 C640 290 700 225 748 222" stroke-dasharray="4 4"/><path d="M530 345 H748" stroke-dasharray="4 4"/>
+ </g>
+</svg>
+    </div>
+    <ul class="points">
+      <li><b>Edge:</b> API Gateway handles routing and JWT / OAuth 2.0 checks.</li>
+      <li><b>Services:</b> independently deployable Spring Boot microservices with Circuit Breakers for fault tolerance.</li>
+      <li><b>Async:</b> Kafka decouples services for event-driven communication.</li>
+      <li><b>Data:</b> MySQL as the source of truth, Redis for hot reads, S3 for files and batch inputs.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" class="alt">
   <div class="wrap">
     <div class="eyebrow">// skills</div>
     <h2>Tech stack</h2>
     <div class="skills reveal">
-      <div class="skill"><h3>Programming</h3><div class="chips"><span class="chip">Java 8+</span><span class="chip">Collections</span><span class="chip">Streams</span><span class="chip">Multithreading</span></div></div>
-      <div class="skill"><h3>Backend</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring MVC</span><span class="chip">Spring Batch</span><span class="chip">Hibernate/JPA</span><span class="chip">Microservices</span><span class="chip">REST APIs</span></div></div>
+      <div class="skill"><h3>Core</h3><div class="chips"><span class="chip">Java 8+</span><span class="chip">Collections</span><span class="chip">Streams</span><span class="chip">Multithreading</span></div></div>
+      <div class="skill"><h3>Backend</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring MVC</span><span class="chip">Spring Batch</span><span class="chip">Hibernate/JPA</span></div></div>
+      <div class="skill"><h3>Architecture</h3><div class="chips"><span class="chip">Microservices</span><span class="chip">REST APIs</span><span class="chip">Distributed Systems</span><span class="chip">Event-driven</span></div></div>
       <div class="skill"><h3>Messaging</h3><div class="chips"><span class="chip">Apache Kafka</span><span class="chip">RabbitMQ</span></div></div>
-      <div class="skill"><h3>Databases</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">Oracle</span><span class="chip">MongoDB</span><span class="chip">SQL</span></div></div>
-      <div class="skill"><h3>Cloud & DevOps</h3><div class="chips"><span class="chip">AWS EC2</span><span class="chip">AWS S3</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span></div></div>
-      <div class="skill"><h3>Security</h3><div class="chips"><span class="chip">Spring Security</span><span class="chip">OAuth 2.0</span><span class="chip">JWT</span></div></div>
-      <div class="skill"><h3>Testing & Quality</h3><div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">SonarQube</span><span class="chip">Checkmarx</span></div></div>
-      <div class="skill"><h3>Tools & AI</h3><div class="chips"><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">IntelliJ IDEA</span><span class="chip">Postman</span><span class="chip">Claude</span><span class="chip">ChatGPT</span></div></div>
+      <div class="skill"><h3>Database</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">Oracle</span><span class="chip">MongoDB</span><span class="chip">SQL</span></div></div>
+      <div class="skill"><h3>Cloud &amp; DevOps</h3><div class="chips"><span class="chip">AWS EC2</span><span class="chip">AWS S3</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span></div></div>
+      <div class="skill"><h3>Security</h3><div class="chips"><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">OAuth 2.0</span></div></div>
+      <div class="skill"><h3>Testing &amp; Quality</h3><div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">SonarQube</span><span class="chip">Checkmarx</span></div></div>
+      <div class="skill"><h3>Tools &amp; AI</h3><div class="chips"><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">IntelliJ IDEA</span><span class="chip">Postman</span><span class="chip">Claude</span><span class="chip">ChatGPT</span></div></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="eyebrow">// education</div>
     <h2>Education</h2>
@@ -282,16 +329,18 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
   <div class="wrap contact">
     <div class="eyebrow">// contact</div>
     <h2>Let's build something reliable</h2>
-    <p>Looking for a Java backend role? I'd love to hear about it. Reach out by email, phone or LinkedIn.</p>
+    <p>Looking for a Java backend role? I'd love to hear about it. Reach out by email or LinkedIn.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:adarshshridhar12@gmail.com">Email me</a>
       <button class="btn" id="copy">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/adarsh-shridhar-846954177" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="Adarsh_Shridhar_Resume.pdf" download="Adarsh_Shridhar_Resume.pdf">⬇ Resume</a>
     </div>
-    <div class="mail">adarshshridhar12@gmail.com · +91 7566456376 · Bengaluru, India</div>
+    <div class="mail">adarshshridhar12@gmail.com · Bengaluru, India</div>
   </div>
 </section>
 
+<button id="totop" aria-label="Back to top">↑</button>
 <footer>© <span id="yr"></span> Adarsh Shridhar · Java Backend Developer</footer>
 
 <script>
@@ -307,6 +356,9 @@ document.getElementById('copy').onclick=async e=>{
   setTimeout(()=>b.textContent='Copy email',2000);
 };
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+const tt=document.getElementById('totop');
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
