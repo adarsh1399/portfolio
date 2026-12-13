@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adarsh Shridhar — Java Backend Developer</title>
+<meta name="description" content="Adarsh Shridhar — Java Backend Developer with 6 years of experience in Spring Boot, microservices, Kafka and AWS across healthcare and fintech.">
+<meta property="og:title" content="Adarsh Shridhar — Java Backend Developer">
+<meta property="og:description" content="Spring Boot · Microservices · Kafka · AWS. Portfolio and projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='68' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%235eead4'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#111821; --card:#141c26; --line:#223041;
+  --text:#e6edf3; --muted:#8b9bb0; --accent:#5eead4; --accent2:#818cf8;
+  --radius:16px;
+}
+:root[data-theme="light"]{
+  --bg:#f7f8fa; --bg2:#eef1f5; --card:#ffffff; --line:#dde3ea;
+  --text:#0f1720; --muted:#5b6b7e; --accent:#0d9488; --accent2:#4f46e5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:1.15rem}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:22px;align-items:center;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.theme{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+@media(max-width:720px){.links a.hide{display:none}}
+
+/* hero */
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-200px;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 65%);pointer-events:none}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--muted);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);margin:24px 0 12px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(1.1rem,2.4vw,1.45rem);color:var(--muted);max-width:640px}
+.hero p.lead{max-width:640px;margin-top:20px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{padding:12px 22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--text);font-family:inherit;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat b{display:block;font-family:"Space Grotesk";font-size:2rem;color:var(--accent)}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:72px 0}
+.eyebrow{font-family:"JetBrains Mono";color:var(--accent);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+section h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0 36px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about p{color:var(--muted);margin-bottom:14px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;align-self:start}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.facts div:last-child{border:0}
+.facts span{color:var(--muted)}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;padding-left:28px;border-left:2px solid var(--line)}
+.job{position:relative;margin-bottom:40px}
+.job::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.alt .job::before{border-color:var(--bg2)}
+.job h3{font-size:1.35rem}
+.job .co{color:var(--accent);font-weight:600}
+.job .when{font-family:"JetBrains Mono";font-size:.8rem;color:var(--muted);margin:4px 0 14px}
+.job ul{list-style:none;display:grid;gap:10px}
+.job li{position:relative;padding-left:20px;color:var(--muted);font-size:.97rem}
+.job li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+.job li b{color:var(--text);font-weight:600}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card.feat{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card))}
+.card h3{font-size:1.3rem;margin-bottom:4px}
+.card .r{font-size:.85rem;color:var(--accent);margin-bottom:12px}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:"JetBrains Mono";font-size:.74rem;padding:4px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill h3{font-size:1rem;margin-bottom:14px}
+.skill .chips{margin-top:0}
+
+/* contact */
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+.contact .cta{justify-content:center}
+.mail{font-family:"JetBrains Mono";margin-top:18px;color:var(--muted);font-size:.9rem}
+footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">adarsh<span>.dev</span></a>
+    <div class="links">
+      <a href="#about" class="hide">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="hide">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" aria-label="Toggle theme">☾</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag"><i class="dot"></i> Open to Java backend opportunities</span>
+    <h1>Hi, I'm <em>Adarsh Shridhar</em></h1>
+    <p class="role">Java Backend Developer · Spring Boot · AWS · Microservices</p>
+    <p class="lead">I build scalable, high-performance backend systems for healthcare and fintech — from architecture proposals and requirements through to production deployment.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/adarsh-shridhar-846954177" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>Years of experience</span></div>
+      <div class="stat"><b>3M+</b><span>Records per monthly batch run</span></div>
+      <div class="stat"><b>70K+</b><span>Daily requests served</span></div>
+      <div class="stat"><b>85%+</b><span>Unit test coverage</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">// about</div>
+    <h2>Backend engineer who owns the system end-to-end</h2>
+    <div class="about reveal">
+      <div>
+        <p>I'm a Java backend engineer with 6 years of experience building scalable systems across healthcare and fintech. My core expertise is Spring Boot microservices, event-driven architecture with Apache Kafka, Redis caching, Circuit Breaker patterns, RESTful API design and cloud-native deployments on AWS.</p>
+        <p>I'm comfortable owning design end-to-end — gathering requirements, proposing architecture, and shipping to production — backed by a strong foundation in data structures, algorithms and distributed-systems principles.</p>
+      </div>
+      <div class="facts">
+        <div><span>Location</span><b>Bengaluru, India</b></div>
+        <div><span>Current role</span><b>Senior Analyst, Accenture</b></div>
+        <div><span>Domains</span><b>Healthcare · Fintech</b></div>
+        <div><span>Education</span><b>B.E. Computer Science</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// experience</div>
+    <h2>Where I've worked</h2>
+    <div class="tl">
+      <div class="job reveal">
+        <h3>Packaged App Senior Analyst</h3>
+        <div class="co">Accenture · Bengaluru</div>
+        <div class="when">July 2024 — Present</div>
+        <ul>
+          <li>Built from scratch a <b>Java 25 / Spring Boot</b> microservices repository for a legacy modernization program, migrating business modules into independently deployable services.</li>
+          <li>Designed a centralized <b>authorization service (JWT + OAuth 2.0)</b> adopted by all modules to enforce secure, consistent access to backend resources.</li>
+          <li>Designed and developed a broad set of <b>REST APIs</b> supporting enterprise financial and payroll-processing workflows.</li>
+          <li>Built <b>Spring Batch</b> jobs scheduled via AutoSys that process monthly client files of <b>2–3 million+ records</b> feeding downstream payroll.</li>
+          <li>Refactored SQL-heavy business logic from the database layer into Java services across <b>~10 core modules</b>, improving maintainability.</li>
+          <li>Used <b>Datadog</b> to monitor API errors and response accuracy in dev and UAT, catching issues before production.</li>
+          <li>Collaborated with architects and DevOps on design, deployment, code quality and production issue resolution.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <h3>Software Engineer / Associate</h3>
+        <div class="co">Cognizant · Pune</div>
+        <div class="when">December 2020 — June 2024</div>
+        <ul>
+          <li>Architected microservices and Spring Batch jobs in <b>Java 8 / Spring Boot</b> handling <b>70,000+ daily requests</b> with high throughput and fault tolerance.</li>
+          <li>Designed multithreaded Spring Batch jobs processing <b>100,000+ records every 30 minutes</b>, replacing legacy stored procedures.</li>
+          <li>Built backend APIs powering Android/iOS healthcare apps for real-time doctor consultations and video appointments.</li>
+          <li>Implemented <b>API Gateway (Zuul)</b> and <b>service registry (Eureka)</b> for resilient inter-service communication.</li>
+          <li>Authored <b>Splunk</b> automation scripts in Java to proactively detect daily log anomalies.</li>
+          <li>Led <b>Okta SSO migration from LDAP</b>, strengthening authentication security and meeting compliance requirements.</li>
+          <li>Enforced credential masking and eliminated <b>XSS and SQL Injection</b> vulnerabilities.</li>
+          <li>Integrated <b>Apache Kafka</b> for event-driven streaming and reliable asynchronous service communication.</li>
+          <li>Maintained <b>85%+ unit test coverage</b> with JUnit 5 and Mockito; enforced quality via SonarQube and Checkmarx.</li>
+          <li>Deployed on <b>AWS (EC2, S3), Docker, Kubernetes</b> and Jenkins CI/CD pipelines.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">// projects</div>
+    <h2>Selected work</h2>
+    <div class="grid">
+      <article class="card feat reveal">
+        <h3>MoneyOut</h3>
+        <div class="r">Senior Developer — led design & architecture proposals</div>
+        <p>Proposed and designed a Spring Batch pipeline (accepted by the architect) to ingest daily files from AWS S3, validate 20,000+ records, and route them to 7 downstream clients by line of business — automated daily distribution with zero manual intervention. Led architecture discussions with the client on data flow, batch scheduling and integration touchpoints, remediated security vulnerabilities found via SonarQube, and drove migration of legacy endpoints to Spring Boot microservices.</p>
+        <div class="chips"><span class="chip">Spring Batch</span><span class="chip">AWS S3</span><span class="chip">Microservices</span><span class="chip">SonarQube</span></div>
+      </article>
+      <article class="card reveal">
+        <h3>PlanHub</h3>
+        <div class="r">Legacy migration to microservices + React</div>
+        <p>Modernized a customer management platform from a monolith to Spring Boot microservices and a React frontend, improving scalability, maintainability and user experience.</p>
+        <div class="chips"><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">Migration</span></div>
+      </article>
+      <article class="card reveal">
+        <h3>CWB API</h3>
+        <div class="r">Backend APIs for real-time healthcare</div>
+        <p>Built middleware microservices enabling doctor consultations and video appointments through Android/iOS apps, with smooth third-party integrations and strong API performance.</p>
+        <div class="chips"><span class="chip">REST</span><span class="chip">Microservices</span><span class="chip">Mobile backend</span></div>
+      </article>
+      <article class="card reveal">
+        <h3>Optimization Batch</h3>
+        <div class="r">Spring Batch replacing stored procedures</div>
+        <p>High-performance batch job processing 100k+ records every 30 minutes, replacing complex stored procedures with scalable multithreaded Java for downstream applications.</p>
+        <div class="chips"><span class="chip">Spring Batch</span><span class="chip">Multithreading</span><span class="chip">Java</span></div>
+      </article>
+      <article class="card reveal">
+        <h3>ISJ Portal</h3>
+        <div class="r">Full-stack — customer & admin modules</div>
+        <p>Enhanced a customer-facing insurance portal with dynamic JavaScript features and Spring MVC / Spring Boot backend flows for policy customization and admin plan management.</p>
+        <div class="chips"><span class="chip">Spring MVC</span><span class="chip">Spring Boot</span><span class="chip">JavaScript</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// skills</div>
+    <h2>Tech stack</h2>
+    <div class="skills reveal">
+      <div class="skill"><h3>Programming</h3><div class="chips"><span class="chip">Java 8+</span><span class="chip">Collections</span><span class="chip">Streams</span><span class="chip">Multithreading</span></div></div>
+      <div class="skill"><h3>Backend</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring MVC</span><span class="chip">Spring Batch</span><span class="chip">Hibernate/JPA</span><span class="chip">Microservices</span><span class="chip">REST APIs</span></div></div>
+      <div class="skill"><h3>Messaging</h3><div class="chips"><span class="chip">Apache Kafka</span><span class="chip">RabbitMQ</span></div></div>
+      <div class="skill"><h3>Databases</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">Oracle</span><span class="chip">MongoDB</span><span class="chip">SQL</span></div></div>
+      <div class="skill"><h3>Cloud & DevOps</h3><div class="chips"><span class="chip">AWS EC2</span><span class="chip">AWS S3</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span></div></div>
+      <div class="skill"><h3>Security</h3><div class="chips"><span class="chip">Spring Security</span><span class="chip">OAuth 2.0</span><span class="chip">JWT</span></div></div>
+      <div class="skill"><h3>Testing & Quality</h3><div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">SonarQube</span><span class="chip">Checkmarx</span></div></div>
+      <div class="skill"><h3>Tools & AI</h3><div class="chips"><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">IntelliJ IDEA</span><span class="chip">Postman</span><span class="chip">Claude</span><span class="chip">ChatGPT</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">// education</div>
+    <h2>Education</h2>
+    <div class="card reveal">
+      <h3>Bachelor of Engineering, Computer Science</h3>
+      <div class="r">Indore Institute of Science and Technology · Indore, Madhya Pradesh</div>
+      <p>July 2016 — June 2020</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="eyebrow">// contact</div>
+    <h2>Let's build something reliable</h2>
+    <p>Looking for a Java backend role? I'd love to hear about it. Reach out by email, phone or LinkedIn.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:adarshshridhar12@gmail.com">Email me</a>
+      <button class="btn" id="copy">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/adarsh-shridhar-846954177" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="mail">adarshshridhar12@gmail.com · +91 7566456376 · Bengaluru, India</div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Adarsh Shridhar · Java Backend Developer</footer>
+
+<script>
+const root=document.documentElement, tb=document.getElementById('theme');
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==='light'?'☀':'☾';try{localStorage.setItem('theme',t)}catch(e){}}
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||'dark');
+tb.onclick=()=>setTheme(root.dataset.theme==='light'?'dark':'light');
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('copy').onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('adarshshridhar12@gmail.com');b.textContent='Copied ✓'}catch(_){b.textContent='adarshshridhar12@gmail.com'}
+  setTimeout(()=>b.textContent='Copy email',2000);
+};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
